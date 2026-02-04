@@ -15,9 +15,29 @@ public class TrafficLight implements EventHandler
   //------------------------
 
   //TrafficLight State Machines
-  enum Status { northAndSouthGreen, northAndSouthYellow, northAndSouthRed, westAndEastYellow }
-  private Status status;
+  enum Status {
+    lowNorthAndSouthArrow,
+    lowNorthAndSouthGreen,
+    lowNorthAndSouthYellow,
+    lowWestAndEastGreen,
+    lowWestAndEastYellow,
 
+    modNorthGreenAndArrow,
+    modNorthYellow,
+    modSouthGreenAndArrow,
+    modSouthYellow,
+    modWestAndEastGreen,
+    modWestAndEastYellow,
+
+    highNorthGreenAndArrow,
+    highNorthYellow,
+    highSouthGreenAndArrow,
+    highSouthYellow,
+    highWestGreenAndArrow,
+    highWestAndEastGreen,
+    highWestAndEastYellow
+  }
+  private Status status;
   //------------------------
   // CONSTRUCTOR
   //------------------------
@@ -26,7 +46,7 @@ public class TrafficLight implements EventHandler
   {
 	this.trafficLightManager = trafficLightManager;
 	  
-	setStatus(Status.northAndSouthGreen);
+	setStatus(Status.lowNorthAndSouthArrow);
     
     trafficLightManager.addEventHandler(this);
   }
@@ -46,96 +66,252 @@ public class TrafficLight implements EventHandler
     return status;
   }
 
-  public boolean timerGreen()
-  {
+  public boolean timerGreen() {
     boolean wasEventProcessed = false;
-    
+
     Status aStatus = status;
-    switch (aStatus)
-    {
-      case northAndSouthGreen:
-        setStatus(Status.northAndSouthYellow);
+    switch (aStatus) {
+      case lowNorthAndSouthArrow:
+        setStatus(Status.lowNorthAndSouthGreen);
         wasEventProcessed = true;
         break;
-      case northAndSouthRed:
-        setStatus(Status.westAndEastYellow);
+
+      case lowNorthAndSouthGreen:
+        setStatus(Status.lowNorthAndSouthYellow);
+        wasEventProcessed = true;
+        break;
+
+      case lowWestAndEastGreen:
+        setStatus(Status.lowWestAndEastYellow);
+        wasEventProcessed = true;
+        break;
+
+      case modNorthGreenAndArrow:
+        setStatus(Status.modNorthYellow);
+        wasEventProcessed = true;
+        break;
+
+      case modSouthGreenAndArrow:
+        setStatus(Status.modSouthYellow);
+        wasEventProcessed = true;
+        break;
+
+      case modWestAndEastGreen:
+        setStatus(Status.modWestAndEastYellow);
+        wasEventProcessed = true;
+        break;
+
+      case highNorthGreenAndArrow:
+        setStatus(Status.highNorthYellow);
+        wasEventProcessed = true;
+        break;
+
+      case highSouthGreenAndArrow:
+        setStatus(Status.highSouthYellow);
+        wasEventProcessed = true;
+        break;
+
+      case highWestGreenAndArrow:
+        setStatus(Status.highWestAndEastGreen);
+        wasEventProcessed = true;
+        break;
+
+      case highWestAndEastGreen:
+        setStatus(Status.highWestAndEastYellow);
         wasEventProcessed = true;
         break;
       default:
         // Other states do respond to this event
+        break;
     }
 
     return wasEventProcessed;
   }
 
-  public boolean timerYellow()
-  {
+  public boolean timerYellow() {
     boolean wasEventProcessed = false;
-    
+
     Status aStatus = status;
-    switch (aStatus)
-    {
-      case northAndSouthYellow:
-        setStatus(Status.northAndSouthRed);
+    switch (aStatus) {
+      case lowNorthAndSouthYellow:
+        setStatus(Status.lowWestAndEastGreen);
         wasEventProcessed = true;
         break;
-      case westAndEastYellow:
-        setStatus(Status.northAndSouthGreen);
+
+      case lowWestAndEastYellow:
+        setStatus(Status.lowNorthAndSouthArrow);
+        wasEventProcessed = true;
+        break;
+
+      case modNorthYellow:
+        setStatus(Status.modSouthGreenAndArrow);
+        wasEventProcessed = true;
+        break;
+
+      case modSouthYellow:
+        setStatus(Status.modWestAndEastGreen);
+        wasEventProcessed = true;
+        break;
+
+      case modWestAndEastYellow:
+        setStatus(Status.modNorthGreenAndArrow);
+        wasEventProcessed = true;
+        break;
+
+      case highNorthYellow:
+        setStatus(Status.highSouthGreenAndArrow);
+        wasEventProcessed = true;
+        break;
+
+      case highSouthYellow:
+        setStatus(Status.highWestGreenAndArrow);
+        wasEventProcessed = true;
+        break;
+
+      case highWestAndEastYellow:
+        setStatus(Status.highNorthGreenAndArrow);
         wasEventProcessed = true;
         break;
       default:
         // Other states do respond to this event
+        break;
     }
 
     return wasEventProcessed;
   }
 
-  private void setStatus(Status aStatus)
-  {
+  private void setStatus(Status aStatus) {
     status = aStatus;
 
-    // entry actions and do activities
-    switch(status)
-    {
-      case northAndSouthGreen:
-        // line 8 "model.ump"
+    switch (status) {
+
+      case lowNorthAndSouthArrow:
+        trafficLightManager.northArrow();
+        trafficLightManager.southArrow();
+        trafficLightManager.westRed();
+        trafficLightManager.eastRed();
+        break;
+
+      case lowNorthAndSouthGreen:
         trafficLightManager.northGreen();
-        // line 9 "model.ump"
         trafficLightManager.southGreen();
-        // line 10 "model.ump"
         trafficLightManager.westRed();
-        // line 11 "model.ump"
         trafficLightManager.eastRed();
         break;
-      case northAndSouthYellow:
-        // line 16 "model.ump"
+
+      case lowNorthAndSouthYellow:
         trafficLightManager.northYellow();
-        // line 17 "model.ump"
         trafficLightManager.southYellow();
-        // line 18 "model.ump"
         trafficLightManager.westRed();
-        // line 19 "model.ump"
         trafficLightManager.eastRed();
         break;
-      case northAndSouthRed:
-        // line 24 "model.ump"
+
+      case lowWestAndEastGreen:
         trafficLightManager.northRed();
-        // line 25 "model.ump"
         trafficLightManager.southRed();
-        // line 26 "model.ump"
         trafficLightManager.westGreen();
-        // line 27 "model.ump"
         trafficLightManager.eastGreen();
         break;
-      case westAndEastYellow:
-        // line 32 "model.ump"
+
+      case lowWestAndEastYellow:
         trafficLightManager.northRed();
-        // line 33 "model.ump"
         trafficLightManager.southRed();
-        // line 34 "model.ump"
         trafficLightManager.westYellow();
-        // line 35 "model.ump"
         trafficLightManager.eastYellow();
+        break;
+
+      case modNorthGreenAndArrow:
+        trafficLightManager.northGreenAndArrow();
+        trafficLightManager.southRed();
+        trafficLightManager.westRed();
+        trafficLightManager.eastRed();
+        break;
+
+      case modNorthYellow:
+        trafficLightManager.northYellow();
+        trafficLightManager.southRed();
+        trafficLightManager.westRed();
+        trafficLightManager.eastRed();
+        break;
+
+      case modSouthGreenAndArrow:
+        trafficLightManager.northRed();
+        trafficLightManager.southGreenAndArrow();
+        trafficLightManager.westRed();
+        trafficLightManager.eastRed();
+        break;
+
+      case modSouthYellow:
+        trafficLightManager.northRed();
+        trafficLightManager.southYellow();
+        trafficLightManager.westRed();
+        trafficLightManager.eastRed();
+        break;
+
+      case modWestAndEastGreen:
+        trafficLightManager.northRed();
+        trafficLightManager.southRed();
+        trafficLightManager.westGreen();
+        trafficLightManager.eastGreen();
+        break;
+
+      case modWestAndEastYellow:
+        trafficLightManager.northRed();
+        trafficLightManager.southRed();
+        trafficLightManager.westYellow();
+        trafficLightManager.eastYellow();
+        break;
+
+      case highNorthGreenAndArrow:
+        trafficLightManager.northGreenAndArrow();
+        trafficLightManager.southRed();
+        trafficLightManager.westRed();
+        trafficLightManager.eastRed();
+        break;
+
+      case highNorthYellow:
+        trafficLightManager.northYellow();
+        trafficLightManager.southRed();
+        trafficLightManager.westRed();
+        trafficLightManager.eastRed();
+        break;
+
+      case highSouthGreenAndArrow:
+        trafficLightManager.northRed();
+        trafficLightManager.southGreenAndArrow();
+        trafficLightManager.westRed();
+        trafficLightManager.eastRed();
+        break;
+
+      case highSouthYellow:
+        trafficLightManager.northRed();
+        trafficLightManager.southYellow();
+        trafficLightManager.westRed();
+        trafficLightManager.eastRed();
+        break;
+
+      case highWestGreenAndArrow:
+        trafficLightManager.northRed();
+        trafficLightManager.southRed();
+        trafficLightManager.westGreenAndArrow();
+        trafficLightManager.eastRed();
+        break;
+
+      case highWestAndEastGreen:
+        trafficLightManager.northRed();
+        trafficLightManager.southRed();
+        trafficLightManager.westGreen();
+        trafficLightManager.eastGreen();
+        break;
+
+      case highWestAndEastYellow:
+        trafficLightManager.northRed();
+        trafficLightManager.southRed();
+        trafficLightManager.westYellow();
+        trafficLightManager.eastYellow();
+        break;
+
+      default:
         break;
     }
   }
@@ -145,20 +321,29 @@ public class TrafficLight implements EventHandler
 
 @Override
 public boolean moderateTraffic() {
-	// TODO Auto-generated method stub
-	return false;
+	boolean wasEventProcessed = false;
+  setStatus(Status.modNorthGreenAndArrow);
+  wasEventProcessed = true;
+  
+  return wasEventProcessed;
 }
 
 @Override
 public boolean lowTraffic() {
-	// TODO Auto-generated method stub
-	return false;
+  boolean wasEventProcessed = false;
+  setStatus(Status.lowNorthAndSouthArrow);
+  wasEventProcessed = true;
+  
+  return wasEventProcessed;
 }
 
 @Override
 public boolean highTraffic() {
-	// TODO Auto-generated method stub
-	return false;
+  boolean wasEventProcessed = false;
+  setStatus(Status.highNorthGreenAndArrow);
+  wasEventProcessed = true;
+  
+  return wasEventProcessed;
 }
 
 }
