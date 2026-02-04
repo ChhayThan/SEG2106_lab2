@@ -1,0 +1,152 @@
+class TrafficLight
+{
+  status {
+
+    lowNorthAndSouthArrow {
+      entry / { trafficLightManager.northArrow(); }
+      entry / { trafficLightManager.southArrow(); }
+      entry / { trafficLightManager.westRed(); }
+      entry / { trafficLightManager.eastRed(); }
+      timerGreen() -> lowNorthAndSouthGreen;
+    }
+
+    lowNorthAndSouthGreen {
+      entry / { trafficLightManager.northGreen(); }
+      entry / { trafficLightManager.southGreen(); }
+      entry / { trafficLightManager.westRed(); }
+      entry / { trafficLightManager.eastRed(); }
+      timerGreen() -> lowNorthAndSouthYellow;
+    }
+
+    lowNorthAndSouthYellow {
+      entry / { trafficLightManager.northYellow(); }
+      entry / { trafficLightManager.southYellow(); }
+      entry / { trafficLightManager.westRed(); }
+      entry / { trafficLightManager.eastRed(); }
+      timerYellow() -> lowWestAndEastGreen;
+    }
+
+    lowWestAndEastGreen {
+      entry / { trafficLightManager.northRed(); }
+      entry / { trafficLightManager.southRed(); }
+      entry / { trafficLightManager.westGreen(); }
+      entry / { trafficLightManager.eastGreen(); }
+      timerGreen() -> lowWestAndEastYellow;
+    }
+
+    lowWestAndEastYellow {
+      entry / { trafficLightManager.northRed(); }
+      entry / { trafficLightManager.southRed(); }
+      entry / { trafficLightManager.westYellow(); }
+      entry / { trafficLightManager.eastYellow(); }
+      timerYellow() -> lowNorthAndSouthArrow;
+    }
+
+
+
+    modNorthGreenAndArrow {
+      entry / { trafficLightManager.northGreenAndArrow(); }
+      entry / { trafficLightManager.southRed(); }
+      entry / { trafficLightManager.westRed(); }
+      entry / { trafficLightManager.eastRed(); }
+      timerGreen() -> modNorthYellow;
+    }
+
+    modNorthYellow {
+      entry / { trafficLightManager.northYellow(); }
+      entry / { trafficLightManager.southRed(); }
+      entry / { trafficLightManager.westRed(); }
+      entry / { trafficLightManager.eastRed(); }
+      timerYellow() -> modSouthGreenAndArrow;
+    }
+
+    modSouthGreenAndArrow {
+      entry / { trafficLightManager.northRed(); }
+      entry / { trafficLightManager.southGreenAndArrow(); }
+      entry / { trafficLightManager.westRed(); }
+      entry / { trafficLightManager.eastRed(); }
+      timerGreen() -> modSouthYellow;
+    }
+
+    modSouthYellow {
+      entry / { trafficLightManager.northRed(); }
+      entry / { trafficLightManager.southYellow(); }
+      entry / { trafficLightManager.westRed(); }
+      entry / { trafficLightManager.eastRed(); }
+      timerYellow() -> modWestAndEastGreen;
+    }
+
+    modWestAndEastGreen {
+      entry / { trafficLightManager.northRed(); }
+      entry / { trafficLightManager.southRed(); }
+      entry / { trafficLightManager.westGreen(); }
+      entry / { trafficLightManager.eastGreen(); }
+      timerGreen() -> modWestAndEastYellow;
+    }
+
+    modWestAndEastYellow {
+      entry / { trafficLightManager.northRed(); }
+      entry / { trafficLightManager.southRed(); }
+      entry / { trafficLightManager.westYellow(); }
+      entry / { trafficLightManager.eastYellow(); }
+      timerYellow() -> modNorthGreenAndArrow;
+    }
+
+    highNorthGreenAndArrow {
+      entry / { trafficLightManager.northGreenAndArrow(); }
+      entry / { trafficLightManager.southRed(); }
+      entry / { trafficLightManager.westRed(); }
+      entry / { trafficLightManager.eastRed(); }
+      timerGreen() -> highNorthYellow;
+    }
+
+    highNorthYellow {
+      entry / { trafficLightManager.northYellow(); }
+      entry / { trafficLightManager.southRed(); }
+      entry / { trafficLightManager.westRed(); }
+      entry / { trafficLightManager.eastRed(); }
+      timerYellow() -> highSouthGreenAndArrow;
+    }
+
+    highSouthGreenAndArrow {
+      entry / { trafficLightManager.northRed(); }
+      entry / { trafficLightManager.southGreenAndArrow(); }
+      entry / { trafficLightManager.westRed(); }
+      entry / { trafficLightManager.eastRed(); }
+      timerGreen() -> highSouthYellow;
+    }
+
+    highSouthYellow {
+      entry / { trafficLightManager.northRed(); }
+      entry / { trafficLightManager.southYellow(); }
+      entry / { trafficLightManager.westRed(); }
+      entry / { trafficLightManager.eastRed(); }
+      timerYellow() -> highWestGreenAndArrow;
+    }
+
+    highWestGreenAndArrow {
+      entry / { trafficLightManager.northRed(); }
+      entry / { trafficLightManager.southRed(); }
+      entry / { trafficLightManager.westGreenAndArrow(); }
+      entry / { trafficLightManager.eastRed(); }
+      timerGreen() -> highWestAndEastGreen;
+    }
+
+    highWestAndEastGreen {
+      entry / { trafficLightManager.northRed(); }
+      entry / { trafficLightManager.southRed(); }
+      entry / { trafficLightManager.westGreen(); }
+      entry / { trafficLightManager.eastGreen(); }
+      timerGreen() -> highWestAndEastYellow;
+    }
+
+    highWestAndEastYellow {
+      entry / { trafficLightManager.northRed(); }
+      entry / { trafficLightManager.southRed(); }
+      entry / { trafficLightManager.westYellow(); }
+      entry / { trafficLightManager.eastYellow(); }
+      timerYellow() -> highNorthGreenAndArrow;
+    }
+
+  }
+}
